@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daksh Gupta portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Daksh Gupta, a robotics and AI student in Bengaluru. Visitors turn and scrub a live 3D packaging machine, play with small demos of a robot arm, a drowsiness detector and a motor monitor, and read project write-ups with real screenshots. Bold vermilion and ink engineering poster look. Also a resume site, project showcase or maker page.">
+<meta name="description" content="Machines and the software that runs them: an automated packaging machine, an 8-zone temperature controller, chip inspection and more.">
+<meta property="og:title" content="Daksh Gupta: machines, and the software that runs them">
+<meta property="og:description" content="Turn a 3D packaging machine, break a sensor, wake a sleepy driver. Projects by a robotics and AI student in Bengaluru.">
+<meta property="og:image" content="https://dakshgupta555.github.io/img/share.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff5a2b'/%3E%3Cpath d='M8 6h8a10 10 0 010 20H8z' fill='%2317120e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--hot:#ff5a2b;--ink:#17120e;--bg:light-dark(#fff,#17120e);--fg:light-dark(#17120e,#f7f2ec);--mute:light-dark(#5f564e,#b5aaa0);--line:light-dark(#ddd6cf,#3a322b);--mark:light-dark(#c93a10,#ff7a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3{font-stretch:118%;font-weight:850;line-height:1.04;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font-size:clamp(33px,4.6vw,56px)}h3{font-size:22px;line-height:1.15}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
+img{display:block;max-width:100%;height:auto}
+.meta{color:var(--mute);font-size:15px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:4px;border:2px solid currentColor;background:none;color:inherit;font:700 16px Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+input[type=range]{appearance:none;width:100%;color:inherit;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:currentColor}
+input[type=range]::-moz-range-track{height:4px;background:currentColor}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:3px;background:currentColor;border:0}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:3px;background:currentColor;border:0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hot);color:var(--ink);position:relative;overflow:hidden}
+nav{display:flex;gap:6px 26px;align-items:center;flex-wrap:wrap;padding:16px max(5vw,18px);font-weight:700;font-size:16px;position:relative;z-index:3}
+nav b{font-stretch:118%;font-weight:850;margin-right:auto;font-size:18px}nav a{text-decoration:none;padding:8px 0}nav a:hover{text-decoration:underline}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(760px,calc(100svh - 66px));align-items:center}
+.say{padding:20px 0 40px max(5vw,18px);position:relative;z-index:2;display:grid;gap:22px;justify-items:start}
+.hero h1{font-size:clamp(36px,4.5vw,64px)}.say p{font-size:19px;max-width:36ch;font-weight:500}
+.say .btn:hover{background:var(--ink);color:var(--hot);border-color:var(--ink)}
+.rig{position:relative;align-self:stretch;min-height:440px}
+#gl{position:absolute;inset:-66px 0 0 -9%;width:109%;height:calc(100% + 66px);touch-action:pan-y;cursor:grab}#gl:active{cursor:grabbing}
+#still{position:absolute;inset:-66px 0 0 -9%;width:109%;max-width:none;height:calc(100% + 66px);object-fit:contain}
+.cyc{position:absolute;left:4%;right:max(5vw,18px);bottom:18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 16px;align-items:center;font-weight:700}
+.cyc output{font-size:16px;grid-column:1/-1}.cyc output span{float:right;font-variant-numeric:tabular-nums}
+#play{width:46px;height:46px;border:2px solid;border-radius:4px;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}#play svg{width:18px;height:18px;fill:currentColor}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr);min-height:0}.say{padding:18px max(5vw,18px) 0}.rig{height:min(118vw,580px)}#gl,#still{inset:0;width:100%;height:100%}.cyc{left:max(5vw,18px)}}
+</style>
+<header class="hero" id="top">
+  <nav aria-label="Main"><b>Daksh Gupta</b><a href="#oripack">Projects</a><a href="#play-with">Try them</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="stage">
+    <div class="say">
+      <h1>I build machines, and the software that runs them</h1>
+      <p>Third-year robotics and AI student in Bengaluru. This one takes a flat card, folds it into a box, counts the parts going in and shuts the lid.</p>
+      <a class="btn" href="#oripack">See how it was built</a>
+    </div>
+    <div class="rig">
+      <img id="still" src="img/oripack-3d.png" alt="3D model of the ORIPACK packaging machine: clear acrylic frame, rack-driven plunger, part slide and folding paddle">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="cyc">
+        <output id="step" for="scrub">Drag the machine to turn it</output>
+        <button id="play" type="button" aria-label="Pause the machine"><svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg></button>
+        <input id="scrub" type="range" min="0" max="17.8" step=".05" value="4" aria-label="Move through the packing cycle">
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:start}
+.lead{font-size:clamp(19px,1.7vw,23px);line-height:1.42;font-weight:500}
+.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 30px}.nums dt{font-size:15px;color:var(--mute);line-height:1.3}.nums dd{margin:0;font-size:clamp(34px,4.4vw,56px);font-weight:850;font-stretch:118%;line-height:1;color:var(--mark);font-variant-numeric:tabular-nums}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:6px}
+.facts{list-style:none;margin:0;padding:0}.facts li{padding:15px 0;border-top:1px solid var(--line)}.facts b{display:block}
+figure{margin:0}figcaption{font-size:15px;color:var(--mute);margin-top:10px;max-width:70ch}
+.shot{border-radius:6px;border:1px solid var(--line);width:100%}
+.pair{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:clamp(18px,2.6vw,36px);margin-top:clamp(28px,4vw,52px);align-items:start}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+@media(max-width:860px){.duo,.top,.pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="oripack"><div class="in">
+  <div class="top"><h2>ORIPACK packs small parts into boxes it folds itself</h2>
+  <p class="lead">Small workshops still fold, count and pack by hand. We built a desktop machine that does it, from sheet acrylic, two servos and our own circuit board.</p></div>
+  <div class="duo">
+    <figure><img class="shot" src="img/machine.jpg" width="960" height="462" loading="lazy" alt="The finished machine on a table: clear acrylic frame, servo wiring and a green sensor light">
+      <figcaption>The real machine on our table at the hackathon. The green light is the infrared sensor that counts the parts.</figcaption></figure>
+    <div>
+      <dl class="nums"><div><dt>days, from idea to working machine</dt><dd>4</dd></div><div><dt>people on the team</dt><dd>3</dd></div><div><dt>place, PCB Cupid Hardware Hackathon 4.0</dt><dd>4th</dd></div></dl>
+      <ul class="facts">
+        <li><b>My part</b>Firmware, motor calibration, mechanical assembly and the live dashboard.</li>
+        <li><b>One motor, no spare</b>Every move is ramped one degree at a time and kept inside measured limits, and the motors start with no power, so a wrong command is much less likely to strip a gear.</li>
+        <li><b>Counting falling parts</b>A hardware interrupt catches each part as it breaks the beam, and ignores anything within 120 ms so one part isn't counted twice.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pair">
+    <figure><img class="shot" src="img/pcb.jpg" width="1100" height="743" loading="lazy" alt="Green controller circuit board with sockets for the ESP32-C3 module, servos, infrared sensor and three buttons"><figcaption>The controller board, drawn in KiCad for an ESP32-C3 module. TULA was the project's first name.</figcaption></figure>
+    <figure><img class="shot" src="img/oripack-dash.jpg" width="1400" height="933" loading="lazy" alt="Dark dashboard showing the current packing step, plunger and paddle angles and a part count of 3 out of 3"><figcaption>The dashboard reads the motor angles over USB and works out which step the machine is on. Shown in demo mode.</figcaption></figure>
+  </div>
+  <div class="links"><a class="btn" href="https://github.com/dakshgupta555/VISION-TEAM-10">Code, board and CAD files</a></div>
+</div></section>
+
+<style>
+.dark{background:var(--ink);color:#f7f2ec;--fg:#f7f2ec;--bg:#17120e;--mute:#b5aaa0;--line:#3a322b;--mark:#ff7a52}
+.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:clamp(3px,.5vw,6px);margin-bottom:14px}.dots i{aspect-ratio:1;background:var(--hot);border-radius:2px}.dots i.miss{background:none;border:2px solid #f7f2ec}
+.race{display:grid;gap:10px;margin:0 0 30px}.race div{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:12px;align-items:center;font-size:16px}
+.race i{display:flex;align-items:center;height:30px;background:#5a4d43;font-style:normal;font-weight:750;padding-left:10px;white-space:nowrap;border-radius:2px}.race i.w{background:var(--hot);color:var(--ink)}.race u{white-space:nowrap;text-decoration:none;font-weight:750;margin-left:8px}
+.race span{display:flex;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}.tabs button{min-height:44px;padding:0 16px;border:2px solid #6d6056;background:none;color:inherit;font:700 16px Archivo,Arial,sans-serif;border-radius:4px;cursor:pointer}.tabs button[aria-pressed=true]{background:#f7f2ec;color:var(--ink);border-color:#f7f2ec}
+#trace{width:100%;height:300px;display:block}#verdict{font-size:19px;font-weight:600;min-height:3em}
+</style>
+<section class="band dark" id="runnertwin"><div class="in">
+  <div class="top"><h2>RunnerTwin keeps a moulding line hot when a sensor dies</h2>
+  <p class="lead">Control software for the eight heated zones that feed plastic into a mould, tested on a simulated mould that changes every run.</p></div>
+  <div class="duo">
+    <div>
+      <h3>Break a temperature sensor and see what happens</h3>
+      <div class="tabs" id="modes" role="group" aria-label="What the controller does after the sensor breaks"><button type="button" data-k="slave" aria-pressed="true">Copy a matching zone</button><button type="button" data-k="hold" aria-pressed="false">Hold the last power</button><button type="button" data-k="shutdown" aria-pressed="false">Switch the zone off</button></div>
+      <svg id="trace" role="img" aria-label="Temperature error over 30 minutes after the sensor breaks"></svg>
+      <p id="verdict" aria-live="polite"></p>
+    </div>
+    <div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <p class="lead">139 of 140 injected faults named correctly, with no false alarms in 192 zone-hours.</p>
+      <h3 style="margin:34px 0 14px">Time to settle after a change in setpoint</h3>
+      <div class="race"><div>Fixed settings<span><i style="width:72%"></i><u>197 s</u></span></div><div>Auto-tuned<span><i class="w" style="width:8%"></i><u>22 s</u></span></div></div>
+      <p class="meta">Nozzle zones, six randomly varied moulds. All results are from simulation and can be re-run from the code.</p>
+    </div>
+  </div>
+  <figure style="margin-top:clamp(28px,4vw,52px)"><img class="shot" src="img/runnertwin.jpg" width="1324" height="840" loading="lazy" alt="Operator screen with eight zones. Zone M1 reads sensor open and is marked degraded while the other seven run at temperature"><figcaption>The operator screen just after I broke the sensor on zone M1. The controller copies its partner zone and keeps heating.</figcaption></figure>
+  <div class="links"><a class="btn" href="https://github.com/dakshgupta555/runnertwin">Code and full results</a></div>
+</div></section>
+
+<style>.mix{display:grid;gap:12px;margin:0}.mix div{display:grid;gap:4px}.mix dt{display:flex;justify-content:space-between;font-weight:700}.mix dd{margin:0;height:14px;background:var(--line)}.mix dd i{display:block;height:100%;background:var(--hot)}</style>
+<section class="band" id="icvision"><div class="in">
+  <div class="top"><h2>IC VISION checks whether a chip is what it says it is</h2>
+  <p class="lead">Relabelled chips look right and fail later. This reads the marking, measures how the chip draws power and compares both with the maker's datasheet.</p></div>
+  <div class="duo">
+    <figure><img class="shot" src="img/icvision.jpg" width="1400" height="926" loading="lazy" alt="Inspection screen with a photo of a chip marked SN74HC02N, identified as a Texas Instruments logic chip"><figcaption>Text recognition has read the marking and found the datasheet. Shown in simulation mode, which the app labels on every screen.</figcaption></figure>
+    <div>
+      <h3 style="margin-bottom:18px">What the score is made of</h3>
+      <dl class="mix"><div><dt>Electrical behaviour <span>60%</span></dt><dd><i style="width:60%"></i></dd></div><div><dt>Photo of the package <span>25%</span></dt><dd><i style="width:25%"></i></dd></div><div><dt>Maker and part number <span>15%</span></dt><dd><i style="width:15%"></i></dd></div></dl>
+      <ul class="facts" style="margin-top:28px"><li><b>My part</b>The inspection dashboard, the photo and text recognition, and the scoring. My teammates built the hackathon hardware.</li><li><b>It never says "genuine"</b>It reports consistent, investigate or significant deviation, because a screening test can't prove more than that.</li><li><b>Where it started</b>CounterfeitDetector, my first version from April 2026, compared a chip photo with a reference image and flagged a low match.</li></ul>
+      <div class="links"><a class="btn" href="https://github.com/dakshgupta555/SENSOR_VISION">Code</a></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.try{background:var(--hot);color:var(--ink)}.toys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,3.6vw,52px);margin-top:clamp(28px,4vw,52px)}
+.toy svg{width:100%;height:300px;display:block;touch-action:none}.toy h3{margin:14px 0 8px}.toy p{font-size:16px;font-weight:500}.toy output{display:block;font-weight:750;font-size:17px;min-height:1.6em;margin-top:4px;font-variant-numeric:tabular-nums}.toy label{font-weight:700;font-size:15px;display:block;margin-top:6px}
+@media(max-width:980px){.toys{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band try" id="play-with"><div class="in">
+  <h2>Three more, small enough to play with here</h2>
+  <div class="toys">
+    <article class="toy"><svg id="arm" viewBox="0 0 360 300" role="img" aria-label="Drawing of a jointed robot arm that follows the pointer"></svg><output id="armo">Move over the arm</output>
+      <h3>5-DoF bionic arm</h3><p>A 3D-printed arm that copied my hand live: a camera tracked the hand and an ESP32 moved the joints. In this drawing it follows your pointer. June 2026.</p></article>
+    <article class="toy"><svg id="eye" viewBox="0 0 360 300" role="img" aria-label="Drawing of an eye that opens and closes"></svg><output id="eyeo"></output><label for="lid">How open the eye is</label><input id="lid" type="range" min="0" max="100" value="82">
+      <h3>Drowsiness detector</h3><p>A Raspberry Pi watched the driver's eyes and sounded a buzzer. The rule is the real one: eye ratio below 0.25 for 15 frames in a row. Close it and wait. First-year team project, June 2025.</p></article>
+    <article class="toy"><svg id="mot" viewBox="0 0 360 300" role="img" aria-label="Drawing of a motor with a spinning fan"></svg><output id="moto"></output><label for="ma">Current drawn by the motor</label><input id="ma" type="range" min="0" max="200" value="55">
+      <h3>IoT-Electra motor monitor</h3><p>An ESP32 with a current sensor sent readings to the cloud and flagged a motor that had stopped or was straining. These are the limits it used. May 2026.</p></article>
+  </div>
+</div></section>
+
+<style>.erp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,250px);gap:clamp(16px,2.4vw,32px);align-items:center}.erp .ph{border-radius:22px}@media(max-width:700px){.erp{grid-template-columns:minmax(0,1fr)}.erp .ph{max-width:240px}}
+.more{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(56px,8vw,104px)}@media(max-width:860px){.more{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band" id="erp"><div class="in">
+  <div class="top"><h2>ConstructERP follows every bag of cement on a site</h2>
+  <p class="lead">Supervisors log deliveries on a phone, the office raises purchase orders, and the owner sees what was bought, used and left against the budget.</p></div>
+  <div class="erp"><img class="shot" src="img/erp-desk.jpg" width="1400" height="875" loading="lazy" alt="Project dashboard comparing budgeted and consumed materials, with low stock alerts"><img class="shot ph" src="img/erp-phone.jpg" width="520" height="1008" loading="lazy" alt="Phone screen for supervisors with goods received, issue material, stock balance and raise request"></div>
+  <p class="meta" style="margin-top:12px">Web app on Firebase and Vercel, March 2026. Screens show sample data.</p>
+
+  <div class="more"><div><h2 style="font-size:clamp(28px,3.4vw,42px);margin-bottom:16px">LUXGRID maps how evenly a room is lit</h2><p>One light sensor on an ESP32 is carried from zone to zone. The app turns the readings into a floor map, points out the dark corners and prints a report. It gives a relative index, not lux, and says so. November 2026.</p></div>
+  <figure><img class="shot" src="img/luxgrid.jpg" width="1200" height="750" loading="lazy" alt="Floor plan of nine zones with light index values from 8.5 to 86"><figcaption>Demo data.</figcaption></figure></div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}.about p+p{margin-top:16px}
+.log{margin:0;padding:0;list-style:none}.log li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}.log time{color:var(--mute)}.log b{display:block}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.log li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.end h2{font-size:clamp(38px,6vw,76px);max-width:14ch}.end .links{margin-top:34px}.mail{font-size:clamp(20px,2.6vw,32px);font-weight:750;margin-top:26px;overflow-wrap:anywhere}
+footer{margin-top:clamp(48px,7vw,90px);padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<section class="band dark" id="about"><div class="in about">
+  <div><h2 style="margin-bottom:22px">How I work</h2>
+    <p>I'm studying Robotics and AI at Dayananda Sagar College of Engineering in Bengaluru, graduating in 2028. I like projects where something has to physically move.</p>
+    <p>I build fast with AI coding tools, mainly Claude, then find out what's wrong by running it: on the bench, on a simulated plant, or with a fault I put in on purpose.</p>
+    <p>Tools I reach for: ESP32, Raspberry Pi, KiCad, laser cutting, 3D printing, Python, C++, OpenCV, ROS 2, MQTT and Firebase.</p></div>
+  <ul class="log">
+    <li><time>Dec 2026</time><div><b>4th place, PCB Cupid Hardware Hackathon 4.0</b>ORIPACK, at KCT Coimbatore</div></li>
+    <li><time>Oct 2026</time><div><b>Winner, CPRI and MIT Bengaluru PowerNext-AI Hackathon</b>With Team Vision</div></li>
+    <li><time>May 2026</time><div><b>Economic indicators dashboard</b>Machine learning on 60 years of Indian economic data, with a paper draft</div></li>
+    <li><time>Mar 2026</time><div><b>2nd runner-up, Ethicare Hackathon</b>Models for a simulated vein-finding device</div></li>
+    <li><time>Since 2026</time><div><b>Head of Hackathons, department Robotics Club</b>Running events and building teams at college</div></li>
+  </ul>
+</div></section>
+
+<section class="band dark end" id="contact" style="padding-top:0"><div class="in">
+  <h2>Need something built? Let's talk</h2>
+  <p class="lead" style="margin-top:20px">I'm looking for internships and projects in hardware, embedded systems and robotics.</p>
+  <p class="mail"><a href="mailto:guptadaksh81@gmail.com">guptadaksh81@gmail.com</a></p>
+  <div class="links"><button class="btn" id="copy" type="button">Copy email</button><a class="btn" href="https://github.com/dakshgupta555">GitHub</a><a class="btn" href="https://www.linkedin.com/in/daksh-gupta-705741151">LinkedIn</a></div>
+  <footer><span>Daksh Gupta, Bengaluru</span><a href="#top">Back to the machine</a></footer>
+</div></section>
+
+<script>
+{ // ---------- RunnerTwin charts ----------
+const T={"shutdown":[-0.33,-9.24,-21.68,-32.11,-42.19,-51.03,-58.65,-66.03,-71.86,-77.81,-82.96,-87.27,-91.67,-94.84,-98.41,-101.42,-103.81,-106.5,-108.13,-110.32,-112.09,-113.37,-115.07,-115.81,-117.2,-118.25,-118.91,-120.04,-120.28,-121.23,-121.89,-122.18,-122.97,-122.91,-123.58,-123.98,-124.04,-124.64,-124.39,-124.9,-125.16,-125.09,-125.57,-125.22,-125.64,-125.82,-125.68,-126.1,-125.69,-126.06,-126.2,-126.01,-126.38,-125.92,-126.24,-126.34,-126.13,-126.48,-126.02,-126.34,-126.5,-127.07,-128.1,-128.25,-129.11,-129.69,-129.92,-130.66,-130.54,-131.17,-131.54,-131.57,-132.15,-131.88,-132.37,-132.62,-132.54,-133.01,-132.65,-133.07,-133.24,-133.1,-133.52,-133.11,-133.47,-133.61,-133.43,-133.81,-133.37,-133.71,-133.82,-133.62,-133.98,-133.52,-133.84,-133.94,-133.73,-134.08,-133.61,-133.92,-133.49,-133.11,-132.77,-132.47,-132.19,-131.95,-131.73,-131.53,-131.36,-131.2,-131.06,-130.93,-130.82,-130.72,-130.63,-130.54,-130.47,-130.41,-130.35,-130.3,-130.25,-130.21,-130.17,-130.13,-130.1,-130.08,-130.05,-130.03,-130.01,-129.99,-129.98,-129.96,-129.95,-129.94,-129.93,-129.92,-129.91,-129.91,-129.9,-129.89,-129.89,-129.88,-129.88,-129.87,-129.87,-129.87,-129.86,-129.86,-129.86,-129.86],"hold":[-0.33,-0.22,-0.53,-0.02,-0.3,-0.35,-0.11,-0.42,0.08,-0.21,-0.27,-0.03,-0.35,0.14,-0.15,-0.22,0.01,-0.32,0.17,-0.13,-0.2,0.03,-0.3,0.19,-0.11,-0.19,0.03,-0.31,0.15,-0.16,-0.25,-0.03,-0.37,0.11,-0.19,-0.27,-0.04,-0.37,0.12,-0.18,-0.25,-0.02,-0.35,0.14,-0.16,-0.23,0.01,-0.32,0.16,-0.13,-0.2,0.07,-0.25,0.25,-0.04,-0.1,0.14,-0.19,0.29,-0.0,-0.15,-0.7,-1.71,-1.84,-2.7,-3.27,-3.48,-4.21,-4.08,-4.71,-5.07,-5.1,-5.67,-5.39,-5.88,-6.12,-6.04,-6.51,-6.15,-6.56,-6.73,-6.59,-7.0,-6.59,-6.96,-7.09,-6.91,-7.29,-6.84,-7.18,-7.29,-7.09,-7.45,-7.0,-7.32,-7.41,-7.2,-7.55,-7.08,-7.4,-6.96,-6.58,-6.24,-5.94,-5.66,-5.42,-5.2,-5.0,-4.83,-4.67,-4.53,-4.4,-4.29,-4.19,-4.09,-4.01,-3.94,-3.87,-3.82,-3.77,-3.72,-3.67,-3.64,-3.61,-3.57,-3.55,-3.52,-3.5,-3.48,-3.46,-3.45,-3.43,-3.42,-3.41,-3.4,-3.39,-3.38,-3.38,-3.37,-3.36,-3.35,-3.35,-3.35,-3.34,-3.34,-3.34,-3.33,-3.33,-3.33,-3.33],"slave":[-0.33,0.12,-0.33,0.13,0.07,-0.45,0.14,-0.34,0.07,0.11,-0.42,0.08,-0.34,0.07,0.09,-0.45,0.13,-0.28,0.08,0.06,-0.46,0.12,-0.29,0.11,0.11,-0.47,-1.23,-1.59,-0.79,-0.61,-0.85,-0.21,-0.58,0.01,-0.04,-0.47,0.13,-0.34,0.15,0.06,-0.35,0.12,-0.33,0.19,0.08,-0.35,0.14,-0.3,0.17,0.07,-0.31,1.6,0.9,0.98,0.79,0.05,0.48,-0.07,0.26,0.24,-0.39,-0.08,-0.46,-0.07,-0.01,-0.49,0.08,-0.36,0.0,-0.01,-0.51,0.06,-0.43,-0.04,-0.03,-0.64,-0.04,-0.53,-0.08,-0.16,-0.69,-0.18,-0.58,-0.23,-0.22,-0.79,-0.29,-0.73,-0.37,-0.39,-0.93,-0.39,-0.91,-0.48,-0.44,-1.04,-0.52,-0.96,-0.57,-0.6,-0.65,-0.7,-0.78,-0.81,-0.84,-0.86,-0.87,-0.94,-0.97,-0.94,-0.95,-0.96,-1.0,-1.06,-1.02,-1.07,-1.05,-1.06,-1.06,-1.12,-1.09,-1.11,-1.14,-1.1,-1.11,-1.15,-1.16,-1.13,-1.17,-1.19,-1.21,-1.19,-1.2,-1.18,-1.21,-1.2,-1.23,-1.24,-1.25,-1.26,-1.24,-1.23,-1.29,-1.28,-1.27,-1.25,-1.26,-1.29,-1.31,-1.31]};
+const $=s=>document.querySelector(s);
+$('#dots').innerHTML=Array.from({length:140},(_,i)=>`<i${i==79?' class="miss"':''}></i>`).join('');
+const say={slave:'It borrows control from a zone that behaves the same way. The worst case stayed within 2.4 °C for 30 minutes.',hold:'It repeats the last heater power it learned. Mains and coolant changes push it up to 8 °C off.',shutdown:'The usual safe choice. The zone drops about 135 °C, so moulding has to stop.'};
+let cur='slave';
+const svg=$('#trace');
+function draw(){const w=svg.clientWidth,h=300,L=46,B=34,big=cur=='shutdown',lo=big?-140:-10,hi=big?10:4,X=i=>L+(w-L-10)*i/149,Y=v=>12+(h-12-B)*(hi-v)/(hi-lo);
+const ticks=big?[0,-50,-100]:[0,-4,-8];let s=ticks.map(t=>`<line x1="${L}" x2="${w-10}" y1="${Y(t)}" y2="${Y(t)}" stroke="#4a4038" ${t?'':'stroke-width="2"'}/><text x="${L-8}" y="${Y(t)+5}" text-anchor="end">${t?String(t).replace('-','−')+'°':'set'}</text>`).join('');
+s+=[0,10,20,30].map(m=>`<text x="${X(m*149/30)}" y="${h-8}" text-anchor="${m==30?'end':m?'middle':'start'}">${m} min</text>`).join('');
+const p=k=>T[k].map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(Math.max(lo,v)).toFixed(1)).join('');
+s+=`<path d="${p(cur)}" fill="none" stroke="#ff5a2b" stroke-width="4" stroke-linejoin="round"/>`;
+svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=`<g fill="#b5aaa0" font-size="14" font-family="Archivo,Arial,sans-serif">${s}</g>`;$('#verdict').textContent=say[cur]}
+$('#modes').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;cur=k;document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b==e.target));draw()});
+new ResizeObserver(draw).observe(svg);
+
+// ---------- small demos ----------
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches, I='#17120e';
+const LN=[78,66,46],B0=[180,262];let ang=[-1.9,.75,.7],goal=[258,112];
+function solve(){for(let n=0;n<6;n++)for(let j=2;j>=0;j--){const P=pts(),e=P[3],o=P[j];const a=Math.atan2(e[1]-o[1],e[0]-o[0]),b=Math.atan2(goal[1]-o[1],goal[0]-o[0]);let d=b-a;d=Math.atan2(Math.sin(d),Math.cos(d));ang[j]+=Math.max(-.05,Math.min(.05,d*.35));if(j)ang[j]=Math.max(-2.2,Math.min(2.2,ang[j]));else ang[0]=Math.max(-3,Math.min(-.14,ang[0]))}}
+function pts(){let a=0,p=[...B0],o=[p];LN.forEach((l,i)=>{a+=ang[i];p=[p[0]+l*Math.cos(a),p[1]+l*Math.sin(a)];o.push(p)});return o}
+function arm(){const P=pts(),a=ang[0]+ang[1]+ang[2],q=(l,s)=>{const t=a+s;return `${P[3][0]+l*Math.cos(t)} ${P[3][1]+l*Math.sin(t)}`};
+$('#arm').innerHTML=`<rect x="0" y="284" width="360" height="4" fill="${I}"/><path d="M138 284l14-22h56l14 22z" fill="${I}"/><g stroke-linecap="round" fill="none"><path d="M${P.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}" stroke="${I}" stroke-width="30" stroke-linejoin="round"/><path d="M${P.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}" stroke="#fff" stroke-width="22" stroke-linejoin="round"/><path d="M${q(8,0)}L${q(26,.55)}L${q(38,.2)}M${q(8,0)}L${q(26,-.55)}L${q(38,-.2)}" stroke="${I}" stroke-width="7" stroke-linejoin="round"/></g>${P.slice(0,3).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#ff5a2b" stroke="${I}" stroke-width="4"/>`).join('')}<circle cx="${P[3][0]}" cy="${P[3][1]}" r="7" fill="${I}"/>`;
+const dg=v=>Math.round(v*57.3);$('#armo').textContent=`Shoulder ${dg(-ang[0])}°, elbow ${dg(ang[1])}°, wrist ${dg(ang[2])}°`}
+const A=$('#arm');A.addEventListener('pointermove',e=>{const r=A.getBoundingClientRect(),k=Math.min(r.width/360,r.height/300);goal=[(e.clientX-r.left-(r.width-360*k)/2)/k,Math.min(262,(e.clientY-r.top-(r.height-300*k)/2)/k)];if(still){for(let i=0;i<12;i++)solve();arm()}});
+
+let closed=0,spin=0,seen=false,ek='',ka='';
+function eye(){const o=$('#lid').value/100,ear=.06+.32*o,h=8+o*74;if(ear<.25)closed=Math.min(99,closed+1);else closed=0;const on=closed>=15,key=o+'|'+Math.min(closed,15);if(key===ek)return;ek=key;
+$('#eye').innerHTML=`<clipPath id="ec"><path d="M50 150Q180 ${150-h*1.5} 310 150Q180 ${150+h*1.1} 50 150Z"/></clipPath><path d="M50 150Q180 ${150-h*1.5} 310 150Q180 ${150+h*1.1} 50 150Z" fill="#fff"/><g clip-path="url(#ec)"><circle cx="180" cy="146" r="46" fill="${I}"/><circle cx="180" cy="146" r="20" fill="#ff5a2b"/><circle cx="196" cy="130" r="8" fill="#fff"/></g><path d="M50 150Q180 ${150-h*1.5} 310 150Q180 ${150+h*1.1} 50 150Z" fill="none" stroke="${I}" stroke-width="8" stroke-linejoin="round"/>${[[50,150],[137,150-h*.62],[223,150-h*.62],[310,150],[223,150+h*.46],[137,150+h*.46]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#fff" stroke="${I}" stroke-width="4"/>`).join('')}${on?`<g stroke="${I}" stroke-width="9" stroke-linecap="round"><path d="M180 22v24M112 36l12 20M248 36l-12 20"/></g>`:''}`;
+$('#eyeo').textContent=on?`Ratio ${ear.toFixed(2)}. Buzzer on, wake up!`:ear<.25?`Ratio ${ear.toFixed(2)}, closed for ${closed} of 15 frames`:`Ratio ${ear.toFixed(2)}, awake`}
+function mot(dt){const c=+$('#ma').value,s=c<=1?'Stopped':c<20?'Check it, current is low':c<=105?'Healthy':'Straining, check it',v=c<=1?0:c<=105?2+c/14:Math.max(.25,9.5-(c-105)/10);if(!still)spin+=v*dt*57;const j=c>105&&!still?Math.sin(performance.now()/22)*Math.min(5,(c-105)/18):0;
+if(!$('#mb'))$('#mot').innerHTML=`<g id="mb"><path d="M112 262h136l12 22H100z" fill="${I}"/><rect x="164" y="196" width="32" height="70" fill="${I}"/><circle cx="180" cy="128" r="104" fill="none" stroke="${I}" stroke-width="8"/><g id="mf">${[0,72,144,216,288].map(d=>`<path transform="rotate(${d} 180 128)" d="M180 128C158 98 160 58 192 40C222 62 212 102 180 128Z" fill="#fff" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>`).join('')}</g><circle cx="180" cy="128" r="17" fill="${I}"/></g>`;
+$('#mb').setAttribute('transform',`translate(${j.toFixed(1)} 0)`);$('#mf').setAttribute('transform',`rotate(${(spin%360).toFixed(1)} 180 128)`);
+const tx=`${c} mA. ${s}`;if($('#moto').textContent!==tx)$('#moto').textContent=tx}
+arm();eye();mot(0);['input','change'].forEach(e=>{$('#ma').addEventListener(e,()=>still&&mot(0));$('#lid').addEventListener(e,()=>{if(still){closed=14;eye()}})});
+new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe($('.toys'));
+let last=0,acc=0;function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(seen){solve();const k=ang.map(v=>v.toFixed(3)).join();if(k!==ka){ka=k;arm()}mot(dt);acc+=dt;if(acc>.066){acc=0;eye()}}requestAnimationFrame(loop)}if(!still)requestAnimationFrame(loop);
+$('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('guptadaksh81@gmail.com');b.textContent='Copied'}catch{b.textContent='Select the address above'}setTimeout(()=>b.textContent='Copy email',2200)});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="oripack-model.js"></script>
+<script src="machine3d.js"></script>
+</body>
+</html>
